@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { education, links, roles, skills } from "./profile";
+import HeroTitles from "./HeroTitles";
 import Motion from "./Motion";
 
 const sections = ["Experience", "Education", "Skills"] as const;
@@ -34,7 +35,7 @@ export default function Portfolio() {
         <div className="grid-texture" aria-hidden="true"/>
         <div className="shell hero-inner"><div className="intro">
           <h1 id="name">Manuel<br/>Graterol<span aria-hidden="true">.</span></h1>
-          <p className="specialty">Telecommunications Engineer</p>
+          <HeroTitles />
           <p className="summary">I supported satellite networks at HughesNet and studied cybersecurity at Bellevue University, with hands-on coursework in vulnerability assessment and digital forensics.</p>
           <div className="actions flex flex-wrap items-center gap-7">
             <a className="button" href="#experience">View experience <span aria-hidden="true">↓</span></a>
