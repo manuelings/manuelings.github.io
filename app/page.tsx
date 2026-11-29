@@ -17,8 +17,15 @@ export default function Portfolio() {
     <div id="top" />
     <header className="mast"><div className="shell mast-inner">
       <a href="#top" className="brand"><SignalMark /> Manuel Graterol</a>
-      <nav aria-label="Main navigation" className="flex items-center gap-6 sm:gap-9">
+      <nav aria-label="Main navigation" className="flex flex-wrap items-center gap-x-3 gap-y-2 sm:gap-x-6 lg:gap-x-9">
         {sections.map(name => <a key={name} href={"#" + name.toLowerCase()}>{name}</a>)}
+        <a
+          className="resume-download inline-flex min-h-9 items-center whitespace-nowrap rounded-full bg-white px-3 text-sm font-semibold text-midnight hover:bg-ice hover:text-midnight"
+          href="/Manuel_Graterol_Cybersecurity_Resume.pdf"
+          download
+        >
+          Download resume
+        </a>
       </nav>
     </div></header>
     <main id="main">
