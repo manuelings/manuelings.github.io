@@ -13,6 +13,7 @@ body { margin: 0; background: var(--color-midnight); color: #d4e1ed; font-family
 .shell { width: min(1160px, calc(100% - 96px)); margin-inline: auto; }
 a { text-decoration: none; transition: color 150ms, background 150ms; }
 a:hover { color: #fff; }
+.resume-download, .resume-download:hover { color: var(--color-midnight); }
 a:focus-visible { outline: 2px solid #a9d4ff; outline-offset: 5px; border-radius: 3px; }
 .skip { position: fixed; top: -80px; left: 16px; z-index: 20; padding: 10px; background: #111b29; }
 .skip:focus { top: 10px; }

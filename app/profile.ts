@@ -16,7 +16,7 @@ export const roles = [
 ] as const;
 
 export const education = [
-  { date: "Fall 2026", degree: "B.S. in Cybersecurity", school: "Bellevue University", note: "Coursework completed · Degree conferral pending" },
+  { date: "Fall 2026", degree: "Cybersecurity", school: "Bellevue University", note: "Bachelor of Science" },
   { date: "Jan 2023", degree: "Computer Systems and Information Technology", school: "Sheridan Technical College", note: "900-hour certificate" },
   { date: "May 2019", degree: "Telecommunications Engineering", school: "Universidad Rafael Urdaneta", note: "Bachelor’s degree" },
 ] as const;
