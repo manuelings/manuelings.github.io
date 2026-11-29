@@ -31,7 +31,7 @@ export default function Portfolio() {
           <p className="summary">I supported satellite networks at HughesNet and studied cybersecurity at Bellevue University, with hands-on coursework in vulnerability assessment and digital forensics.</p>
           <div className="actions flex flex-wrap items-center gap-7">
             <a className="button" href="#experience">View experience <span aria-hidden="true">↓</span></a>
-            <a className="external" href={links.linkedin}>LinkedIn <span aria-hidden="true">↗</span></a>
+            <a className="external" href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
           </div>
         </div></div>
       </section>
@@ -62,12 +62,16 @@ export default function Portfolio() {
             <p className="meta">{skill.context}</p><h3>{skill.title}</h3><p>{skill.detail}</p>
             <ul className="tags flex flex-wrap gap-2" aria-label="Tools and technologies">{skill.tools.map(tool => <li key={tool}>{tool}</li>)}</ul>
           </article>)}</div>
-          <p className="project-link">Personal work <a href={links.musicPlayer}>Expo music player · TypeScript <span aria-hidden="true">↗</span></a></p>
+          <p className="project-link">Personal work <a href={links.musicPlayer} target="_blank" rel="noopener noreferrer">Expo music player · TypeScript <span aria-hidden="true">↗</span></a></p>
         </section>
       </div>
     </main>
     <footer><div className="shell footer-inner"><div><a className="brand" href="#top"><SignalMark/> Manuel Graterol</a><p>Telecommunications Engineer</p></div>
-      <nav aria-label="Footer navigation" className="flex flex-wrap gap-6"><a href={links.linkedin}>LinkedIn ↗</a><a href={links.github}>GitHub ↗</a><a href="#top">Back to top ↑</a></nav>
+      <nav aria-label="Footer navigation" className="flex flex-wrap gap-6">
+        <a href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a href={links.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="#top">Back to top ↑</a>
+      </nav>
     </div></footer>
     <Motion/>
   </>;
