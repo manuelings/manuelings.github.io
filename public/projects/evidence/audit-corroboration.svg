@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="326" viewBox="0 0 760 326" role="img" aria-labelledby="title desc"><title id="title">Proposed audit corroboration</title><desc id="desc">Academic audit plan • no execution or compliance determination</desc><rect width="760" height="326" rx="18" fill="#101a28"/>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#8dc4f4"/></marker></defs>
+<text x="30" y="40" fill="#edf4fc" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="start">Proposed audit corroboration</text>
+<text x="30" y="65" fill="#b6c9dd" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">Academic audit plan • no execution or compliance determination</text>
+<text x="30" y="101" fill="#8dc4f4" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">Planned procedure</text>
+<text x="415" y="101" fill="#8dc4f4" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">Compare against</text>
+<rect x="30" y="114" width="325" height="44" rx="10" fill="#182638" stroke="#344b64"/>
+<text x="45" y="141" fill="#edf4fc" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">Windows vulnerability review</text>
+<path d="M360 136 L402 136" fill="none" stroke="#8dc4f4" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="410" y="114" width="320" height="44" rx="10" fill="#182638" stroke="#344b64"/>
+<text x="425" y="141" fill="#b6c9dd" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Patch / update records</text>
+<rect x="30" y="168" width="325" height="44" rx="10" fill="#182638" stroke="#344b64"/>
+<text x="45" y="195" fill="#edf4fc" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">Windows service discovery</text>
+<path d="M360 190 L402 190" fill="none" stroke="#8dc4f4" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="410" y="168" width="320" height="44" rx="10" fill="#182638" stroke="#344b64"/>
+<text x="425" y="195" fill="#b6c9dd" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Approved network policy</text>
+<rect x="30" y="222" width="325" height="44" rx="10" fill="#182638" stroke="#344b64"/>
+<text x="45" y="249" fill="#edf4fc" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">Unix/Linux connection review</text>
+<path d="M360 244 L402 244" fill="none" stroke="#8dc4f4" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="410" y="222" width="320" height="44" rx="10" fill="#182638" stroke="#344b64"/>
+<text x="425" y="249" fill="#b6c9dd" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Expected processes and activity</text>
+<text x="30" y="308" fill="#b6c9dd" font-family="Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">Confirm access, scope and operational assumptions before testing.</text>
+</svg>

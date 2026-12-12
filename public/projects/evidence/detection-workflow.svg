@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="414" viewBox="0 0 760 414" role="img" aria-labelledby="title desc"><title id="title">Detection and response workflow</title><desc id="desc">Proposed monitoring architecture • not an implemented SOC</desc><rect width="760" height="414" rx="18" fill="#101a28"/>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#8dc4f4"/></marker></defs>
+<text x="30" y="40" fill="#edf4fc" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="start">Detection and response workflow</text>
+<text x="30" y="65" fill="#b6c9dd" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">Proposed monitoring architecture • not an implemented SOC</text>
+<rect x="30" y="90" width="335" height="105" rx="10" fill="#182638" stroke="#344b64"/>
+<text x="45" y="118" fill="#edf4fc" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start">Host / file-server events</text>
+<text x="45" y="142" fill="#b6c9dd" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">Authentication, file access,</text>
+<text x="45" y="162" fill="#b6c9dd" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">process and registry activity</text>
+<rect x="395" y="90" width="335" height="105" rx="10" fill="#182638" stroke="#344b64"/>
+<text x="410" y="118" fill="#edf4fc" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start">Network telemetry</text>
+<text x="410" y="142" fill="#b6c9dd" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">Firewall records and IDS alerts</text>
+<text x="410" y="162" fill="#b6c9dd" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">Network activity context</text>
+<path d="M197 195 L197 212" fill="none" stroke="#8dc4f4" stroke-width="2"/>
+<path d="M563 195 L563 212" fill="none" stroke="#8dc4f4" stroke-width="2"/>
+<path d="M197 212 L563 212" fill="none" stroke="#8dc4f4" stroke-width="2"/>
+<path d="M380 212 L380 232" fill="none" stroke="#8dc4f4" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="205" y="234" width="350" height="64" rx="10" fill="#182638" stroke="#344b64"/>
+<text x="220" y="262" fill="#edf4fc" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start">SIEM correlation</text>
+<text x="220" y="286" fill="#b6c9dd" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">Baselines and alert prioritization</text>
+<path d="M380 298 L380 317" fill="none" stroke="#8dc4f4" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="205" y="319" width="350" height="61" rx="10" fill="#182638" stroke="#344b64"/>
+<text x="220" y="347" fill="#edf4fc" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start">Analyst review</text>
+<text x="220" y="371" fill="#b6c9dd" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">Triage, corroborate, escalate</text>
+<text x="30" y="396" fill="#b6c9dd" font-family="Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">Next: assign response ownership and test detection coverage.</text>
+</svg>
