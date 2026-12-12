@@ -34,3 +34,6 @@ yarn-error.log*
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Private portfolio reference documents
+/references/
