@@ -40,6 +40,8 @@ export default function HeroNetwork() {
           mouseControls: true,
           touchControls: true,
           gyroControls: false,
+          mouseCoeffX: 0.18,
+          mouseCoeffY: 0.30,
           minHeight: 0,
           minWidth: 0,
           scale: 1.5,
@@ -54,6 +56,14 @@ export default function HeroNetwork() {
 
         if (element.querySelector("canvas")) {
           effect = animation;
+          // Keep the network spread across the hero on ultrawide displays.
+          const { camera } = animation;
+          animation.onResize = () => {
+            if (camera.aspect <= 3) return;
+            camera.aspect = 3;
+            camera.updateProjectionMatrix();
+          };
+          animation.onResize();
           observer.observe(element);
         } else {
           element.style.removeProperty("background");

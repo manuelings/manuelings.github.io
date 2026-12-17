@@ -5,6 +5,8 @@ declare module "vanta/dist/vanta.net.min.js" {
     mouseControls: boolean;
     touchControls: boolean;
     gyroControls: boolean;
+    mouseCoeffX: number;
+    mouseCoeffY: number;
     minHeight: number;
     minWidth: number;
     scale: number;
@@ -15,5 +17,10 @@ declare module "vanta/dist/vanta.net.min.js" {
     points: number;
     spacing: number;
     maxDistance: number;
-  }): { destroy: () => void; resize: () => void };
+  }): {
+    camera: import("three").PerspectiveCamera;
+    onResize?: () => void;
+    destroy: () => void;
+    resize: () => void;
+  };
 }

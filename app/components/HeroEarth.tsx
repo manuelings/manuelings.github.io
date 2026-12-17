@@ -36,8 +36,10 @@ export default function HeroEarth() {
 
   return (
     <div className="hero-visual" aria-hidden="true">
-      <Image className="earth-poster" src="/earth/preview.webp" alt="" fill loading="eager" />
-      <div className="hero-earth" ref={viewport} />
+      <div className="earth-stage">
+        <Image className="earth-poster" src="/earth/preview.webp" alt="" fill loading="eager" />
+        <div className="hero-earth" ref={viewport} />
+      </div>
     </div>
   );
 }
