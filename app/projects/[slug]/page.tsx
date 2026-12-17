@@ -60,7 +60,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           <a className="text-link catalog-return" href={catalogPath}><Icon name="arrowLeft" size={16} /> Back to all projects</a>
         </nav>
         <div className="project-labels">
-          <span className="status status-training">Academic work</span>
+          <span className="status status-training">Coursework</span>
           <span className="project-category">{project.category}</span>
         </div>
         <h1>{project.title}</h1>

@@ -19,7 +19,7 @@ export default function ProjectCard({ project }: { project: Project }) {
       <div className="project-card-meta">
         <span className="category-icon"><Icon name={project.categoryIcon} size={18} /></span>
         <div className="project-labels">
-          <span className="status status-training">Academic work</span>
+          <span className="status status-training">Coursework</span>
           <span className="project-category">{project.category}</span>
         </div>
       </div>

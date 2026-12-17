@@ -4,7 +4,7 @@ export const site = {
   origin: "https://manuelings.github.io/",
   name: "Manuel Graterol",
   specialty: "Cybersecurity & Telecommunications Engineering",
-  description: "Manuel Graterol’s cybersecurity internship, satellite network support experience, and academic case studies in vulnerability assessment, digital forensics, and incident response.",
+  description: "Manuel Graterol’s experience in cybersecurity and satellite network support, with projects in vulnerability assessment, digital forensics, and incident response.",
 } as const;
 
 export const catalogPath = "/projects/";
