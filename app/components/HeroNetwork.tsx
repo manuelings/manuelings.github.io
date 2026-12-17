@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-export default function SatelliteNetwork() {
+export default function HeroNetwork() {
   const layer = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -10,10 +10,12 @@ export default function SatelliteNetwork() {
     if (!element) return;
 
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let effect: { destroy: () => void } | undefined;
+    let effect: ReturnType<typeof import("vanta/dist/vanta.net.min.js").default> | undefined;
     let disposed = false;
+    const observer = new ResizeObserver(() => effect?.resize());
 
     function stop() {
+      observer.disconnect();
       effect?.destroy();
       effect = undefined;
     }
@@ -44,12 +46,14 @@ export default function SatelliteNetwork() {
           color: 0xa2ccfa,
           backgroundColor: 0x0a111e,
           backgroundAlpha: 0,
-          points: 10,
+          points: 14,
+          spacing: 18,
           maxDistance: 25,
         });
 
         if (element.querySelector("canvas")) {
           effect = animation;
+          observer.observe(element);
         } else {
           element.style.removeProperty("background");
         }
@@ -68,9 +72,5 @@ export default function SatelliteNetwork() {
     };
   }, []);
 
-  return (
-    <div className="satellite-network-frame" aria-hidden="true">
-      <div className="satellite-network" ref={layer} />
-    </div>
-  );
+  return <div className="hero-network" ref={layer} aria-hidden="true" />;
 }

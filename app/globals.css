@@ -141,8 +141,21 @@ a { text-decoration: none; }
 .mobile-nav { display: none; }
 
 .hero {
+  position: relative;
+  isolation: isolate;
   border-bottom: 1px solid var(--line);
   background: #0a111e;
+}
+
+.hero-network {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: .52;
+  mix-blend-mode: screen;
+  mask-image: linear-gradient(90deg, #0005, #0007 38%, #000 65%);
 }
 
 .hero-inner {
@@ -152,6 +165,8 @@ a { text-decoration: none; }
   gap: clamp(24px, 4vw, 58px);
   padding-block: clamp(38px, 5.4vw, 78px);
 }
+
+.hero-copy { position: relative; z-index: 2; }
 
 .hero h1 {
   color: var(--heading);
@@ -229,7 +244,6 @@ a { text-decoration: none; }
   --satellite-position-x: 53%;
   --satellite-position-y: 53%;
   position: relative;
-  isolation: isolate;
   overflow: hidden;
   align-self: stretch;
   min-height: 400px;
@@ -243,39 +257,38 @@ a { text-decoration: none; }
   object-position: var(--satellite-position-x) var(--satellite-position-y);
 }
 
-.satellite-network-frame {
+.satellite-foreground {
   position: absolute;
+  z-index: 2;
   inset: 0;
   container-type: size;
   pointer-events: none;
 }
 
-.satellite-network {
+.satellite-silhouette {
   position: absolute;
   top: var(--satellite-position-y);
   left: var(--satellite-position-x);
   width: max(100cqw, calc(100cqh * 1.5));
   aspect-ratio: 1.5;
   translate: calc(-1 * var(--satellite-position-x)) calc(-1 * var(--satellite-position-y));
-  opacity: .52;
-  mix-blend-mode: screen;
-  /* Follow the sky in the original 3:2 photo through each cover crop. */
+  /* Match the original photo's cover crop so the dish and terrain sit in front of the canvas. */
   clip-path: polygon(
-    0 0, 100% 0, 100% 89%, 96% 90%, 91% 90%, 87% 89%, 82% 90%, 77% 90%,
-    73% 91%, 72% 86%, 72% 77%, 73% 73%, 72% 67%, 74% 61%, 78% 54%,
-    82% 46%, 86% 36%, 89% 26%, 91% 17%, 91% 12%, 90% 8%, 88% 6%,
-    85% 4.5%, 81% 3.5%, 76% 3.5%, 71% 4.5%, 65% 6.5%, 59% 9.5%,
-    52% 14%, 45% 19%, 42% 21%, 41% 19.5%, 39% 19.5%, 37% 21%,
-    37% 25%, 33% 30%, 28% 35.5%, 23% 42%, 19% 49%, 15% 56.5%,
-    13% 63%, 12% 69%, 12.5% 74%, 15% 78.5%, 19% 81%, 24% 83%,
-    31% 84%, 39% 83.5%, 47% 82.5%, 53% 81%, 53% 86%, 51% 92%,
-    46% 92%, 40% 91%, 34% 91%, 29% 90%, 24% 89%, 19% 89%, 14% 88%,
-    9% 85%, 6% 86%, 3% 87%, 0 87%
+    0 87%, 3% 87%, 6% 86%, 9% 85%, 14% 88%, 19% 89%, 24% 89%, 29% 90%,
+    34% 91%, 40% 91%, 46% 92%, 51% 92%, 53% 86%, 53% 81%, 47% 82.5%,
+    39% 83.5%, 31% 84%, 24% 83%, 19% 81%, 15% 78.5%, 12.5% 74%, 12% 69%,
+    13% 63%, 15% 56.5%, 19% 49%, 23% 42%, 28% 35.5%, 33% 30%, 37% 25%,
+    37% 21%, 39% 19.5%, 41% 19.5%, 42% 21%, 45% 19%, 52% 14%, 59% 9.5%,
+    65% 6.5%, 71% 4.5%, 76% 3.5%, 81% 3.5%, 85% 4.5%, 88% 6%, 90% 8%,
+    91% 12%, 91% 17%, 89% 26%, 86% 36%, 82% 46%, 78% 54%, 74% 61%, 72% 67%,
+    73% 73%, 72% 77%, 72% 86%, 73% 91%, 77% 90%, 82% 90%, 87% 89%,
+    91% 90%, 96% 90%, 100% 89%, 100% 100%, 0 100%
   );
 }
 
 .hero-visual::after {
   position: absolute;
+  z-index: 2;
   inset: 0;
   pointer-events: none;
   background: linear-gradient(90deg, #08132266, transparent 32%), linear-gradient(0deg, #07122254, transparent 42%);
@@ -746,6 +759,7 @@ a { text-decoration: none; }
 
 @media (max-width: 760px) {
   .hero-inner { grid-template-columns: 1fr; gap: 24px; padding-block: 31px; }
+  .hero-network { mask-image: linear-gradient(#0004 53%, #000a 83%); }
   .hero h1 { font-size: clamp(2.85rem, 9.2vw, 4.9rem); }
   .hero h1 span { display: inline; }
   .hero-visual {

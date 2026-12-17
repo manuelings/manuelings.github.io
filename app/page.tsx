@@ -1,8 +1,8 @@
 import Image from "next/image";
+import HeroNetwork from "./components/HeroNetwork";
 import { Icon } from "./components/Icons";
 import ProfileLink from "./components/ProfileLink";
 import ResumeLink from "./components/ResumeLink";
-import SatelliteNetwork from "./components/SatelliteNetwork";
 import Motion from "./Motion";
 import { credentials, education, experience, links, skills } from "./profile";
 import { projects } from "./projects/catalog";
@@ -24,11 +24,24 @@ function ToolTags({ tools }: { tools: readonly string[] }) {
   return <ul className="tags" aria-label="Tools and technologies" role="list">{tools.map(tool => <li key={tool}>{tool}</li>)}</ul>;
 }
 
+function SatellitePhoto({ className, fetchPriority }: { className?: string; fetchPriority?: "high" }) {
+  return (
+    <picture className={className}>
+      <source
+        srcSet="/satellite-dish-480.webp 480w, /satellite-dish-760.webp 760w, /satellite-dish-1080.webp 1080w, /satellite-dish.webp 1440w"
+        sizes="(max-width: 430px) calc(100vw - 36px), (max-width: 760px) 92vw, (max-width: 1320px) 48vw, 620px"
+      />
+      <Image src="/satellite-dish.webp" alt="" fill loading="eager" fetchPriority={fetchPriority} />
+    </picture>
+  );
+}
+
 export default function Portfolio() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }} />
       <section className="hero" aria-labelledby="name">
+        <HeroNetwork />
         <div className="shell hero-inner">
           <div className="hero-copy">
             <h1 id="name">Manuel <span>Graterol</span></h1>
@@ -43,14 +56,10 @@ export default function Portfolio() {
             </div>
           </div>
           <div className="hero-visual">
-            <picture>
-              <source
-                srcSet="/satellite-dish-480.webp 480w, /satellite-dish-760.webp 760w, /satellite-dish-1080.webp 1080w, /satellite-dish.webp 1440w"
-                sizes="(max-width: 430px) calc(100vw - 36px), (max-width: 760px) 92vw, (max-width: 1320px) 48vw, 620px"
-              />
-              <Image src="/satellite-dish.webp" alt="" fill loading="eager" fetchPriority="high" />
-            </picture>
-            <SatelliteNetwork />
+            <SatellitePhoto fetchPriority="high" />
+            <div className="satellite-foreground" aria-hidden="true">
+              <SatellitePhoto className="satellite-silhouette" />
+            </div>
           </div>
         </div>
       </section>

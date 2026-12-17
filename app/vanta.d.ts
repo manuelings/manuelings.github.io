@@ -18,6 +18,7 @@ declare module "vanta/dist/vanta.net.min.js" {
     backgroundColor: number;
     backgroundAlpha: number;
     points: number;
+    spacing: number;
     maxDistance: number;
-  }): { destroy: () => void };
+  }): { destroy: () => void; resize: () => void };
 }
