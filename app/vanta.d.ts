@@ -1,8 +1,3 @@
-declare module "three" {
-  const three: object;
-  export = three;
-}
-
 declare module "vanta/dist/vanta.net.min.js" {
   export default function net(options: {
     el: HTMLElement;

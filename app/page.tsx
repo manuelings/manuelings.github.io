@@ -1,4 +1,4 @@
-import Image from "next/image";
+import HeroEarth from "./components/HeroEarth";
 import HeroNetwork from "./components/HeroNetwork";
 import { Icon } from "./components/Icons";
 import ProfileLink from "./components/ProfileLink";
@@ -24,18 +24,6 @@ function ToolTags({ tools }: { tools: readonly string[] }) {
   return <ul className="tags" aria-label="Tools and technologies" role="list">{tools.map(tool => <li key={tool}>{tool}</li>)}</ul>;
 }
 
-function SatellitePhoto({ className, fetchPriority }: { className?: string; fetchPriority?: "high" }) {
-  return (
-    <picture className={className}>
-      <source
-        srcSet="/satellite-dish-480.webp 480w, /satellite-dish-760.webp 760w, /satellite-dish-1080.webp 1080w, /satellite-dish.webp 1440w"
-        sizes="(max-width: 430px) calc(100vw - 36px), (max-width: 760px) 92vw, (max-width: 1320px) 48vw, 620px"
-      />
-      <Image src="/satellite-dish.webp" alt="" fill loading="eager" fetchPriority={fetchPriority} />
-    </picture>
-  );
-}
-
 export default function Portfolio() {
   return (
     <>
@@ -55,12 +43,7 @@ export default function Portfolio() {
               </div>
             </div>
           </div>
-          <div className="hero-visual">
-            <SatellitePhoto fetchPriority="high" />
-            <div className="satellite-foreground" aria-hidden="true">
-              <SatellitePhoto className="satellite-silhouette" />
-            </div>
-          </div>
+          <HeroEarth />
         </div>
       </section>
 

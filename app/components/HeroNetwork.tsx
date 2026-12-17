@@ -58,7 +58,7 @@ export default function HeroNetwork() {
           element.style.removeProperty("background");
         }
       } catch {
-        // The original photo is still visible when the animation cannot start.
+        // The hero still has its CSS background when WebGL is unavailable.
         element?.replaceChildren();
       }
     }
