@@ -33,32 +33,43 @@ export default function HeroNetwork() {
         ]);
         if (disposed || motion.matches || effect || !element) return;
 
+        const palette = getComputedStyle(element);
         const animation = net({
           el: element,
           THREE,
           mouseControls: true,
           touchControls: true,
           gyroControls: false,
+          mouseCoeffX: 0.18,
+          mouseCoeffY: 0.30,
           minHeight: 0,
           minWidth: 0,
           scale: 1.5,
           scaleMobile: 1.5,
-          color: 0xa2ccfa,
-          backgroundColor: 0x0a111e,
+          color: new THREE.Color(palette.getPropertyValue("--accent").trim()).getHex(),
+          backgroundColor: new THREE.Color(palette.getPropertyValue("--hero-background").trim()).getHex(),
           backgroundAlpha: 0,
           points: 14,
           spacing: 18,
-          maxDistance: 25,
+          maxDistance: 22,
         });
 
         if (element.querySelector("canvas")) {
           effect = animation;
+          // Keep the network spread across the hero on ultrawide displays.
+          const { camera } = animation;
+          animation.onResize = () => {
+            if (camera.aspect <= 3) return;
+            camera.aspect = 3;
+            camera.updateProjectionMatrix();
+          };
+          animation.onResize();
           observer.observe(element);
         } else {
           element.style.removeProperty("background");
         }
       } catch {
-        // The original photo is still visible when the animation cannot start.
+        // The hero still has its CSS background when WebGL is unavailable.
         element?.replaceChildren();
       }
     }

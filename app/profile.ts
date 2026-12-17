@@ -100,7 +100,7 @@ export const skills = [
         tools: ["GitHub Dependabot", "Web application QA"],
       },
       {
-        context: "Bellevue University · Academic labs",
+        context: "Bellevue University · Cybersecurity labs",
         kind: "academic",
         detail: "Reviewed lab vulnerability findings and recommended remediation.",
         tools: ["Nmap", "OpenVAS/GVM"],
@@ -124,7 +124,7 @@ export const skills = [
     icon: "search",
     evidence: [
       {
-        context: "Bellevue University · Academic labs",
+        context: "Bellevue University · Cybersecurity labs",
         kind: "academic",
         detail: "Examined Windows Registry artifacts and documented detection gaps in controlled exercises. Used hashes to check evidence consistency in separate file and packet-capture investigations.",
         tools: ["FTK Imager", "Registry Viewer", "Evidence hashing"],
@@ -172,7 +172,7 @@ export const skills = [
     icon: "layers",
     evidence: [
       {
-        context: "Bellevue University · Academic labs",
+        context: "Bellevue University · Cybersecurity labs",
         kind: "academic",
         detail: "Used NIST guidance to document risks and detection gaps and consulted vulnerability references to assess findings.",
         tools: ["NIST CSF", "CVE/NVD"],

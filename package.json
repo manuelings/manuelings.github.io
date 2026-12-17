@@ -21,6 +21,7 @@
     "@types/node": "^24",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/three": "0.134.0",
     "eslint": "^9",
     "eslint-config-next": "^16",
     "postcss": "^8",
