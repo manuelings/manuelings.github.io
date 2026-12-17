@@ -33,6 +33,7 @@ export default function HeroNetwork() {
         ]);
         if (disposed || motion.matches || effect || !element) return;
 
+        const palette = getComputedStyle(element);
         const animation = net({
           el: element,
           THREE,
@@ -43,8 +44,8 @@ export default function HeroNetwork() {
           minWidth: 0,
           scale: 1.5,
           scaleMobile: 1.5,
-          color: 0xa2ccfa,
-          backgroundColor: 0x0a111e,
+          color: new THREE.Color(palette.getPropertyValue("--accent").trim()).getHex(),
+          backgroundColor: new THREE.Color(palette.getPropertyValue("--hero-background").trim()).getHex(),
           backgroundAlpha: 0,
           points: 14,
           spacing: 18,

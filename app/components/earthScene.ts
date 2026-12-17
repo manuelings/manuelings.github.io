@@ -20,17 +20,19 @@ const globeVertex = /* glsl */ `
 const globeFragment = /* glsl */ `
   uniform sampler2D earthMap;
   uniform vec3 glowColor;
+  uniform vec3 networkColor;
+  uniform vec3 networkBackground;
   varying vec2 vUv;
   varying vec3 vNormal;
 
   void main() {
     float rim = pow(1.0 - abs(normalize(vNormal).z), 3.0);
     vec3 surface = texture2D(earthMap, vUv).rgb;
-    // Replace the baked cyan highlights with subdued blue-gray outlines.
+    // Tint the baked borders with the same blue as the translucent network lines.
     float border = smoothstep(0.045, 0.205, surface.g - surface.r);
-    float borderTone = min(0.075 + surface.r * 0.58, 0.29);
-    vec3 mutedBorder = borderTone * vec3(0.88, 1.0, 1.23);
-    surface = mix(surface, mutedBorder, border * 0.92);
+    float borderStrength = min(0.065 + surface.r * 0.50, 0.23);
+    vec3 networkTint = mix(networkBackground, networkColor, borderStrength);
+    surface = mix(surface, networkTint, border * 0.92);
     gl_FragColor = vec4(surface + glowColor * rim * 0.57, 1.0);
   }
 `;
@@ -89,8 +91,14 @@ export async function mountEarth(element: HTMLElement, signal: AbortSignal) {
 
   const globe = new Group();
   const sphere = new SphereGeometry(1, 64, 48);
+  const palette = getComputedStyle(element);
   const surface = new ShaderMaterial({
-    uniforms: { earthMap: { value: texture }, glowColor: { value: new Color(0x0cd1eb) } },
+    uniforms: {
+      earthMap: { value: texture },
+      glowColor: { value: new Color(0x0cd1eb) },
+      networkColor: { value: new Color(palette.getPropertyValue("--accent").trim()) },
+      networkBackground: { value: new Color(palette.getPropertyValue("--hero-background").trim()) },
+    },
     vertexShader: globeVertex,
     fragmentShader: globeFragment,
   });

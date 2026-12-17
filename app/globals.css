@@ -141,9 +141,10 @@ a { text-decoration: none; }
 .mobile-nav { display: none; }
 
 .hero {
+  --hero-background: #0a111e;
   position: relative;
   isolation: isolate;
-  background: #0a111e;
+  background: var(--hero-background);
 }
 
 .hero::after {
