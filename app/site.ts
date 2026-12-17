@@ -20,10 +20,10 @@ export function siteUrl(pathname: string) {
 export function pageMetadata(pathname: string, title: string, description: string): Metadata {
   const url = siteUrl(pathname);
   const image = {
-    url: siteUrl("/social-preview.png"),
+    url: siteUrl("/social-preview.png?v=2"),
     width: 1200,
     height: 630,
-    alt: "Manuel Graterol, Cybersecurity & Telecommunications Engineering, beside a satellite dish",
+    alt: `${site.name}, ${site.specialty}, beside a blue globe`,
   };
 
   return {
