@@ -48,7 +48,7 @@ export default function HeroNetwork() {
           backgroundAlpha: 0,
           points: 14,
           spacing: 18,
-          maxDistance: 25,
+          maxDistance: 22,
         });
 
         if (element.querySelector("canvas")) {

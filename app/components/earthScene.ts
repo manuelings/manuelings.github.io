@@ -26,6 +26,11 @@ const globeFragment = /* glsl */ `
   void main() {
     float rim = pow(1.0 - abs(normalize(vNormal).z), 3.0);
     vec3 surface = texture2D(earthMap, vUv).rgb;
+    // Replace the baked cyan highlights with subdued blue-gray outlines.
+    float border = smoothstep(0.045, 0.205, surface.g - surface.r);
+    float borderTone = min(0.075 + surface.r * 0.58, 0.29);
+    vec3 mutedBorder = borderTone * vec3(0.88, 1.0, 1.23);
+    surface = mix(surface, mutedBorder, border * 0.92);
     gl_FragColor = vec4(surface + glowColor * rim * 0.57, 1.0);
   }
 `;
@@ -39,39 +44,6 @@ const atmosphereFragment = /* glsl */ `
     gl_FragColor = vec4(glowColor, halo * 0.65);
   }
 `;
-
-const routes = [
-  { from: [-0.13, 51.51], to: [116.41, 39.90], height: 0.29 },
-  { from: [51.39, 35.69], to: [116.41, 39.90], height: 0.21 },
-  { from: [100.50, 13.76], to: [116.41, 39.90], height: 0.15 },
-  { from: [151.21, -33.87], to: [116.41, 39.90], height: 0.25 },
-] as const;
-
-function globePoint([longitude, latitude]: readonly [number, number]) {
-  const lon = -longitude * Math.PI / 180;
-  const lat = latitude * Math.PI / 180;
-  return new Vector3(Math.cos(lat) * Math.cos(lon), Math.sin(lat), Math.cos(lat) * Math.sin(lon));
-}
-
-function addRoutes(globe: Group, dotGeometry: SphereGeometry) {
-  const lineMaterial = new LineBasicMaterial({ color: 0xf3ae76, transparent: true, opacity: 0.62 });
-  const packetMaterial = new MeshBasicMaterial({ color: 0xffc892 });
-
-  return routes.map(({ from, to, height }) => {
-    const start = globePoint(from);
-    const end = globePoint(to);
-    const arc = Array.from({ length: 65 }, (_, index) => {
-      const progress = index / 64;
-      return new Vector3().lerpVectors(start, end, progress).normalize()
-        .multiplyScalar(1.005 + height * Math.sin(Math.PI * progress));
-    });
-    const line = new Line(new BufferGeometry().setFromPoints(arc), lineMaterial);
-    const packet = new Mesh(dotGeometry, packetMaterial);
-    packet.scale.setScalar(0.55);
-    globe.add(line, packet);
-    return { arc, packet };
-  });
-}
 
 function addOrbits(scene: Scene, dotGeometry: SphereGeometry) {
   const lineMaterial = new LineBasicMaterial({ color: 0x699fdf, transparent: true, opacity: 0.34 });
@@ -136,7 +108,6 @@ export async function mountEarth(element: HTMLElement, signal: AbortSignal) {
   scene.add(globe);
 
   const dotGeometry = new SphereGeometry(0.018, 12, 8);
-  const arcs = addRoutes(globe, dotGeometry);
   const orbits = addOrbits(scene, dotGeometry);
 
   const canvas = renderer.domElement;
@@ -153,11 +124,6 @@ export async function mountEarth(element: HTMLElement, signal: AbortSignal) {
 
   function render() {
     globe.rotation.y = elapsed * 0.10;
-    arcs.forEach(({ arc, packet }, index) => {
-      const progress = ((elapsed * 0.27 + index * 0.21) % 1) * (arc.length - 1);
-      const point = Math.floor(progress);
-      packet.position.lerpVectors(arc[point], arc[point + 1], progress - point);
-    });
     orbits.forEach(({ satellite, radius }, index) => {
       const angle = elapsed * (0.55 - index * 0.14) + index * 2.2;
       satellite.position.set(radius * Math.cos(angle), 0, radius * Math.sin(angle));

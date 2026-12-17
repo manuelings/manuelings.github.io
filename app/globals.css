@@ -164,7 +164,7 @@ a { text-decoration: none; }
   pointer-events: none;
   opacity: .52;
   mix-blend-mode: screen;
-  mask-image: linear-gradient(90deg, #0005, #0007 38%, #000 65%);
+  mask-image: linear-gradient(90deg, #0005, #0007 38%, #0008 65%, #0005);
 }
 
 .hero-inner {
@@ -738,7 +738,7 @@ a { text-decoration: none; }
 
 @media (max-width: 760px) {
   .hero-inner { --hero-padding: 31px; grid-template-columns: 1fr; gap: 24px; }
-  .hero-network { mask-image: linear-gradient(#0004 53%, #000a 83%); }
+  .hero-network { mask-image: linear-gradient(#0004 53%, #0007 83%); }
   .hero h1 { font-size: clamp(2.85rem, 9.2vw, 4.9rem); }
   .hero h1 span { display: inline; }
   .hero-visual { min-height: 0; aspect-ratio: 1.25; }
