@@ -12,7 +12,9 @@
     "@fontsource/ibm-plex-mono": "^5",
     "next": "^16",
     "react": "^19",
-    "react-dom": "^19"
+    "react-dom": "^19",
+    "three": "0.134.0",
+    "vanta": "0.5.24"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",

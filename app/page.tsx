@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Icon } from "./components/Icons";
 import ProfileLink from "./components/ProfileLink";
 import ResumeLink from "./components/ResumeLink";
+import SatelliteNetwork from "./components/SatelliteNetwork";
 import Motion from "./Motion";
 import { credentials, education, experience, links, skills } from "./profile";
 import { projects } from "./projects/catalog";
@@ -49,6 +50,7 @@ export default function Portfolio() {
               />
               <Image src="/satellite-dish.webp" alt="" fill loading="eager" fetchPriority="high" />
             </picture>
+            <SatelliteNetwork />
           </div>
         </div>
       </section>
